@@ -411,12 +411,12 @@ function App() {
               <label>
                 <span>天數</span>
                 <input
-                  type="number"
-                  min="1"
-                  max="14"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
                   value={days}
                   onChange={(event) => {
-                    setDays(Number(event.target.value))
+                    setDays(normalizeDays(event.target.value))
                     setSelectedDay(0)
                   }}
                 />
@@ -575,6 +575,12 @@ function createGeneratedPlan(profile, days, pace, interests, budget) {
 
 function ensurePlan(plan, days) {
   return Array.from({ length: Number(days) || 1 }, (_, index) => [...(plan[index] || [])])
+}
+
+function normalizeDays(value) {
+  const parsed = Number.parseInt(String(value).replace(/\D/g, ''), 10)
+  if (Number.isNaN(parsed)) return 1
+  return Math.min(30, Math.max(1, parsed))
 }
 
 function randomId() {

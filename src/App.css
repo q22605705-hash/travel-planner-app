@@ -1,5 +1,8 @@
 .app-shell {
   min-height: 100svh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
   display: grid;
   place-items: center;
   padding: 28px;
@@ -12,6 +15,7 @@
 .phone-frame {
   position: relative;
   width: min(430px, calc(100vw - 24px));
+  max-width: 100vw;
   height: min(920px, calc(100svh - 28px));
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -79,12 +83,20 @@ button {
 input,
 select {
   width: 100%;
+  min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   color: #f7f7fb;
   background: #171c34;
   padding: 10px 11px;
+  font-size: 16px;
+  line-height: 1.25;
   outline: none;
+}
+
+input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 input::placeholder {
@@ -97,6 +109,10 @@ label span {
   color: #8792ad;
   font-size: 12px;
   font-weight: 800;
+}
+
+label {
+  min-width: 0;
 }
 
 .icon-button {
@@ -113,6 +129,7 @@ label span {
 .content-scroll {
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 14px;
   display: grid;
   gap: 12px;
@@ -121,6 +138,7 @@ label span {
 
 .planner-card,
 .entry-panel {
+  min-width: 0;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 18px;
   background: #14182d;
@@ -152,8 +170,12 @@ label span {
 
 .control-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
+}
+
+.control-grid > * {
+  min-width: 0;
 }
 
 .wide {
@@ -175,7 +197,7 @@ label span {
 .segmented-options,
 .interest-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -328,7 +350,7 @@ label span {
   right: 10px;
   bottom: 10px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -516,7 +538,7 @@ label span {
 
 .entry-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -557,7 +579,7 @@ label span {
 
 .checklist {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
 }
 
