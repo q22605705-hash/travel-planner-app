@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "大藍本",
+    "slug": "dalanben",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "dalanben",
+    "userInterfaceStyle": "light",
+    "primaryColor": "#1d5bff",
+    "splash": {
+      "backgroundColor": "#1d5bff",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dalanben.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "需要存取相簿才能發佈貼文的圖片"
+      }
+    },
+    "android": {
+      "package": "com.dalanben.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1d5bff"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允許大藍本存取相簿以選擇要發佈的圖片"
+        }
+      ]
+    ],
+    "extra": {
+      "apiBase": "http://192.168.1.100:4000"
+    }
+  }
+}
