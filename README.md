@@ -1,64 +1,66 @@
-# 全球旅行規劃 App
+# 大藍本（Da Lan Ben）
 
-這是一個可直接測試的手機版旅行規劃 PWA。它不是 App Store 上架版，也不是 iOS `.ipa`，而是可以部署到 HTTPS 網址後，用 iPhone Safari 加到主畫面的 App。
+一款小紅書風格的圖文分享手機 App，含**會員制**。使用 **React Native (Expo)** 打造原生 App，搭配 **Node.js + Express + SQLite** 後端。
 
-## 可用功能
+> 這個 repo 也保留了先前的「全球旅行規劃 PWA」（根目錄的 Vite 專案，見文末）。大藍本 App 位於 `mobile/` 與 `server/` 兩個資料夾。
 
-- 選擇目的地：巴黎、東京、紐約、曼谷、雪梨，也可輸入自訂目的地。
-- 設定護照國家、出發日、旅行天數、預算、旅行節奏與興趣。
-- 依條件自動產生多日行程。
-- 切換每天行程。
-- 手動新增景點、餐廳、備註。
-- 刪除行程、上下調整順序。
-- 點「跟隨行程順序」會開啟導航面板，並可用 Google Maps 搜尋該站。
-- 依目的地顯示出入境提醒、護照效期、海關限制與緊急電話。
-- 顯示預估總預算、天氣提醒與行前清單。
-- 行前清單可勾選。
-- 規劃會自動儲存在此裝置的瀏覽器。
-- 可匯出 JSON 行程檔。
+## 專案結構
 
-## 電腦本機測試
+```
+server/   後端 API（Express + SQLite + JWT）
+mobile/   手機 App（Expo / React Native）
+```
+
+## 主要功能
+
+- 📱 **圖文瀑布流首頁**：雙欄錯落卡片、分類切換、搜尋、下拉刷新、無限捲動。
+- 🖼️ **貼文詳情 + 互動**：多圖瀏覽、按讚、收藏、留言、追蹤作者。
+- ✍️ **發佈貼文**：從相簿選圖上傳、標題／內文／標籤／分類、可設為會員專屬。
+- 👤 **個人頁 + 會員中心**：個人主頁、我的筆記 / 收藏、編輯資料、登入註冊。
+- 💎 **會員制**：藍鑽 VIP / SVIP 方案；會員專屬貼文對一般會員上鎖，升級後解鎖。
+
+## 快速開始
+
+**1. 啟動後端**
 
 ```bash
+cd server
 npm install
-npm run dev -- --host 0.0.0.0 --port 5173
+npm run seed     # 建立示範帳號與貼文
+npm start        # http://0.0.0.0:4000
 ```
 
-電腦開：
-
-```text
-http://127.0.0.1:5173
-```
-
-手機與電腦連同一個 Wi-Fi 後，手機開：
-
-```text
-http://你的電腦區網IP:5173
-```
-
-例如：
-
-```text
-http://192.168.1.23:5173
-```
-
-## iPhone 主畫面測試
-
-iPhone 要像 App 一樣加入主畫面，建議先部署到 HTTPS。
-
-1. 把 `dist` 資料夾部署到 Vercel、Netlify、Cloudflare Pages 或其他靜態網站主機。
-2. 用 iPhone Safari 打開部署後的 HTTPS 網址。
-3. 點 Safari 分享按鈕。
-4. 選「加入主畫面」。
-5. 主畫面會出現「旅行規劃」圖示。
-
-## 驗證指令
+**2. 啟動 App**
 
 ```bash
-npm run lint
-npm run build
+cd mobile
+npm install
+# 編輯 app.json 的 extra.apiBase，改成你電腦的區網 IP（實機測試必須）
+npm start        # 用 Expo Go 掃 QR Code，或按 i / a 開模擬器
 ```
+
+**示範帳號**（密碼皆為 `password`）：`bluebook`(SVIP)、`coco`(VIP)、`chef_lin`、`fitgirl`(VIP)、`techboy`。也可在 App 內註冊。
+
+詳細說明見 [`server/README.md`](server/README.md) 與 [`mobile/README.md`](mobile/README.md)。
+
+## 技術重點
+
+- 後端以 `tier` + `tier_expires_at` 實作會員等級與到期判定；會員專屬貼文在序列化階段就把非會員的內文濾掉並標記 `locked`。
+- JWT 認證，密碼以 bcrypt 雜湊。
+- 圖片以 multipart 上傳，存於後端並以靜態路徑提供。
+- App 用 React Navigation（底部分頁 + Stack），登入狀態以 `expo-secure-store` 保存。
 
 ## 注意
 
-目前出入境資料是可用原型提醒資料。正式產品上線前，仍需要串接或人工維護官方移民署、海關、航空公司與目的地政府資料來源。
+會員訂閱為**示範版模擬付款**，點擊開通會直接把帳號升級，不串接真實金流。正式上線需接金流（如 Apple IAP / Google Play Billing / 第三方支付）並加上伺服器端憑證驗證。
+
+---
+
+## 附：原旅行規劃 PWA
+
+根目錄仍保留先前的旅行規劃 Vite 專案（`src/`、`index.html`）。若要執行：
+
+```bash
+npm install
+npm run dev
+```
