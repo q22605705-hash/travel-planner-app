@@ -1,11 +1,14 @@
+import { Platform } from 'react-native'
 import Constants from 'expo-constants'
 
-// API 位置：優先讀 app.json 的 extra.apiBase。
-// 實機測試時請把 app.json 的 apiBase 改成你電腦的區網 IP（例如 http://192.168.1.23:4000）。
+const configured =
+  Constants.expoConfig?.extra?.apiBase || Constants.manifest?.extra?.apiBase
+
+// API 位置：
+// - 網頁版（在電腦瀏覽器 npm run web 測試）：直接連本機後端 localhost:4000，不必改 IP。
+// - 手機原生版（Expo Go）：用 app.json 的 extra.apiBase，請填你電腦的區網 IP（例如 http://192.168.1.23:4000）。
 export const API_BASE =
-  Constants.expoConfig?.extra?.apiBase ||
-  Constants.manifest?.extra?.apiBase ||
-  'http://localhost:4000'
+  Platform.OS === 'web' ? 'http://localhost:4000' : configured || 'http://localhost:4000'
 
 let authToken = null
 export function setAuthToken(token) {

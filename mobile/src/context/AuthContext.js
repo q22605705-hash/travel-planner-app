@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
-import * as SecureStore from 'expo-secure-store'
 import { api, setAuthToken } from '../api'
+import { storage } from '../storage'
 
 const AuthContext = createContext(null)
 const TOKEN_KEY = 'dalanben_token'
@@ -13,14 +13,14 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     ;(async () => {
       try {
-        const token = await SecureStore.getItemAsync(TOKEN_KEY)
+        const token = await storage.getItem(TOKEN_KEY)
         if (token) {
           setAuthToken(token)
           const { user: me } = await api.me()
           setUser(me)
         }
       } catch {
-        await SecureStore.deleteItemAsync(TOKEN_KEY)
+        await storage.removeItem(TOKEN_KEY)
         setAuthToken(null)
       } finally {
         setLoading(false)
@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
   }, [])
 
   const persist = useCallback(async (token, me) => {
-    await SecureStore.setItemAsync(TOKEN_KEY, token)
+    await storage.setItem(TOKEN_KEY, token)
     setAuthToken(token)
     setUser(me)
   }, [])
@@ -51,7 +51,7 @@ export function AuthProvider({ children }) {
   )
 
   const logout = useCallback(async () => {
-    await SecureStore.deleteItemAsync(TOKEN_KEY)
+    await storage.removeItem(TOKEN_KEY)
     setAuthToken(null)
     setUser(null)
   }, [])
